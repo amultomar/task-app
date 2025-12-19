@@ -1,22 +1,35 @@
-import TaskCard from "../components/TaskCard";
-
 export default function HomePage() {
-  const tasks = [
-    { title: "Profile", description: "View & Edit Profile", link: "/profile", color: "bg-blue-500" },
-    { title: "Products", description: "Search, Filter & Pagination", link: "/products", color: "bg-green-500" },
-    { title: "Registration", description: "Multi-Step Form Wizard", link: "/register", color: "bg-purple-500" },
-    { title: "Todo App", description: "CRUD & Theme Switcher", link: "/todos", color: "bg-yellow-500" },
-    { title: "Gallery", description: "Upload & Preview Images", link: "/gallery", color: "bg-pink-500" },
-  ];
-
   return (
-    <div className="p-6">
-      <h1 className="text-3xl font-bold mb-6 text-center">Welcome to the Task App - Amul Tomar</h1>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {tasks.map((task, index) => (
-          <TaskCard key={index} {...task} />
-        ))}
+    <div>
+      <h2 className="text-4xl font-extrabold text-gray-800 mb-4">
+        Dashboard Overview - Click on the Side bar to Explore Tasks
+      </h2>
+
+      <p className="text-gray-600 mb-10 max-w-2xl">
+        This dashboard showcases multiple React tasks implemented using
+        Context API, routing, and reusable components with a modern UI.
+      </p>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+        <Card title="Profile Management" />
+        <Card title="Product Filtering" />
+        <Card title="Multi-Step Form" />
+        <Card title="Theme-based Todo App" />
+        <Card title="Image Gallery" />
       </div>
+    </div>
+  );
+}
+
+function Card({ title }) {
+  return (
+    <div className="bg-white/80 backdrop-blur p-6 rounded-2xl shadow-xl hover:scale-[1.02] transition">
+      <h3 className="text-xl font-semibold text-indigo-700">
+        {title}
+      </h3>
+      <p className="text-gray-600 mt-2">
+        Implemented using clean architecture and global state management.
+      </p>
     </div>
   );
 }

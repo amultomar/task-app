@@ -5,14 +5,12 @@ export const ProfileContext = createContext();
 export const ProfileProvider = ({ children }) => {
   const [profiles, setProfiles] = useState([]);
 
-  // Add new profile
   const addProfile = (profile, imageFile) => {
     const id = Date.now();
     const newProfile = { id, ...profile, image: imageFile ? URL.createObjectURL(imageFile) : null };
     setProfiles([...profiles, newProfile]);
   };
 
-  // Update existing profile
   const updateProfile = (id, updatedProfile, imageFile) => {
     setProfiles(
       profiles.map((p) =>
